@@ -340,6 +340,7 @@ details.table th { color: var(--muted); }
    The old page is cut away to the black behind it, then the new page follows.
    Each polygon is a half-plane with a 45 degree edge (in page percentages) that slides across. */
 
+/* The opt-in is also inlined in every page head: read from here alone it can arrive too late and the browser skips the transition. */
 @view-transition { navigation: auto; }
 ::view-transition { background: var(--curtain); }
 ::view-transition-old(root) { animation: vt-out 480ms var(--ease-page) both; }
