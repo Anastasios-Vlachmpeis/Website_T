@@ -28,6 +28,7 @@
   --max: 1440px;
 
   --ease: cubic-bezier(0.2, 0.7, 0, 1);
+  --ease-page: cubic-bezier(0.6, 0, 0.3, 1);
   --d-s: 180ms;
   --d-m: 420ms;
 
@@ -334,12 +335,23 @@ details.table th { color: var(--muted); }
 .lost p { font-size: var(--t-m); line-height: 1.38; max-width: 28ch; }
 .btn { display: inline-flex; align-items: center; justify-self: start; gap: 10px; border: 1px solid var(--ink); padding: 14px 18px; font-weight: 500; font-size: var(--t-s); text-decoration: none; }
 
-/* ── Page transition: the next page arrives along the diagonal ── */
+/* ── Page transition ──────────────────────────────────
+   A black band crosses the page along the diagonal, lower-left to upper-right.
+   The old page is cut away to the black behind it, then the new page follows.
+   Each polygon is a half-plane with a 45 degree edge (in page percentages) that slides across. */
 
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: vt-in 550ms var(--ease) both; }
-@keyframes vt-in { from { clip-path: var(--sweep-0); } to { clip-path: var(--sweep-1); } }
+::view-transition { background: var(--curtain); }
+::view-transition-old(root) { animation: vt-out 480ms var(--ease-page) both; }
+::view-transition-new(root) { animation: vt-in 520ms var(--ease-page) 220ms both; }
+@keyframes vt-out {
+  from { clip-path: polygon(-200% -100%, 200% 300%, 500% 0%, 100% -400%); }
+  to { clip-path: polygon(-100% -200%, 300% 200%, 600% -100%, 200% -500%); }
+}
+@keyframes vt-in {
+  from { clip-path: polygon(-200% -100%, 200% 300%, -100% 600%, -500% 200%); }
+  to { clip-path: polygon(-100% -200%, 300% 200%, 0% 500%, -400% 100%); }
+}
 
 /* ── Responsive ───────────────────────────────────── */
 
