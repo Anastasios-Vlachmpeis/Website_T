@@ -194,8 +194,11 @@ p a, dd a { padding-block: 4px; }
 .row__ext { font-size: 11px; letter-spacing: 0.02em; margin-left: 6px; vertical-align: 0.2em; }
 .work-group { font-size: var(--t-s); font-weight: 500; color: var(--muted); margin: clamp(32px, 4vw, 56px) 0 12px; }
 .work__head + .work-group { margin-top: 0; }
-.row__arrow { display: inline-block; margin-left: 6px; transition: translate var(--d-m) var(--ease); }
-.row:hover .row__arrow, .row:focus-visible .row__arrow { translate: 4px -4px; }
+.row__arrow { display: inline-block; margin-left: 6px; transition: translate 240ms var(--ease); }
+a.row:hover .row__arrow, a.row:focus-visible .row__arrow { translate: 2px -2px; }
+/* Project links: a faint tint, nothing else moves but the arrow. */
+a.row, .next a { transition: background-color 240ms ease-out; }
+a.row:hover, a.row:focus-visible, .next a:hover, .next a:focus-visible { background-color: color-mix(in srgb, var(--ink) 3%, transparent); }
 
 .record .grid { row-gap: 32px; }
 .record h2 { grid-column: 1 / span 4; }
