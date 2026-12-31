@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lip reading on early film | Anastasios Vlachmpeis</title>
+  <meta name="description" content="Can a modern lip-reading model recover speech from early film? Reading freely it gets 71% of words wrong. Given 50 candidate sentences, it ranks the true one first in 88% of speech clips.">
+  <link rel="canonical" href="https://anastasios-vlachmpeis.github.io/research/lip-reading/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://anastasios-vlachmpeis.github.io/research/lip-reading/">
+  <meta property="og:title" content="Lip reading on early film">
+  <meta property="og:description" content="FLARE tested on sound films from 1924 to 1940 with the sound hidden, and on a silent close-up of Theodore Roosevelt from 1918.">
+  <meta property="og:image" content="https://anastasios-vlachmpeis.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/switzer-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="mark" href="/" aria-label="Anastasios Vlachmpeis, home"><span class="mark__name">Anastasios</span></a>
+      <nav class="nav" aria-label="Main">
+        <ul>
+          <li><a href="/#research" aria-current="true">Research</a></li>
+          <li><a href="/#software">Software</a></li>
+          <li><a href="/#record">Record</a></li>
+          <li><a href="#contact">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="case-head">
+      <div class="wrap grid">
+        <a class="back link-draw" href="/#research">All research</a>
+        <h1>Lip reading on early&nbsp;film</h1>
+        <p class="summary">Can a modern lip-reading model recover speech from silent and early film? Not by reading freely. It can often pick the right sentence from a list.</p>
+        <dl class="meta">
+          <div><dt>When</dt><dd>December 2026, ongoing</dd></div>
+          <div><dt>Type</dt><dd>Evaluation of a public model</dd></div>
+          <div><dt>Stack</dt><dd>Python, PyTorch, FLARE, BERT</dd></div>
+          <div><dt>Links</dt><dd><a href="https://github.com/Anastasios-Vlachmpeis/ml_4_lips">Code</a>, <a href="https://github.com/Anastasios-Vlachmpeis/ml_4_lips/blob/main/old-film-test/ACCEPTANCE-RULE.md">acceptance rule</a></dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="figure" aria-label="Share of words read wrong">
+      <div class="wrap">
+        <figure>
+          <div class="legend" aria-hidden="true"><span>Early film</span><span style="--k: var(--muted)">Modern panel video, by face width</span></div>
+          <p class="chart-title">Words read wrong, lower is better</p>
+          <ul class="dotplot" style="--min: 0; --max: 100; --n: 4">
+            <li class="is-ref" title="Face over 250 px: 24% of words wrong"><span class="dp-lbl">Face over 250 px</span><span class="dp-track"><span class="dp-dot" style="--v: 24"></span></span><span class="dp-val mono">24%</span></li>
+            <li class="is-ref" title="Face 85 to 160 px: 42% of words wrong"><span class="dp-lbl">Face 85 to 160 px</span><span class="dp-track"><span class="dp-dot" style="--v: 42"></span></span><span class="dp-val mono">42%</span></li>
+            <li class="is-ref" title="Face 45 to 85 px: 71% of words wrong"><span class="dp-lbl">Face 45 to 85 px</span><span class="dp-track"><span class="dp-dot" style="--v: 71"></span></span><span class="dp-val mono">71%</span></li>
+            <li title="1924 to 1940, as filmed: 71% of words wrong"><span class="dp-lbl">1924 to 1940, as filmed</span><span class="dp-track"><span class="dp-dot" style="--v: 71"></span></span><span class="dp-val mono">71%</span></li>
+            <li title="1924 to 1940, at 18 fps: 81% of words wrong"><span class="dp-lbl">1924 to 1940, at 18 fps</span><span class="dp-track"><span class="dp-dot" style="--v: 81"></span></span><span class="dp-val mono">81%</span></li>
+            <li class="dp-axis" aria-hidden="true"><span></span><span class="dp-track"><span style="--v: 0">0%</span><span style="--v: 50">50%</span><span style="--v: 100">100%</span></span><span></span></li>
+          </ul>
+          <figcaption>FLARE reading with no list to choose from. The modern rows cover 30, 19 and 6 clips from six panel discussions, so the smallest-face figure is rough. Ten clips with faces under 45 px are not shown: almost nothing in them was readable. The 18 fps row drops frames to imitate silent-era film speed.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="wrap grid">
+        <section aria-labelledby="q">
+          <h2 id="q">Question</h2>
+          <p>Films of public figures from the 1910s often have no sound, and what they said survives only in newspapers, if at all. FLARE is a public model that reads English from video of a face. I wanted to know whether it could read such footage, or at least check a printed quote against the speaker's lips.</p>
+        </section>
+
+        <section aria-labelledby="t">
+          <h2 id="t">Test</h2>
+          <p>Silent film has no transcript to score against, so the test uses early sound film. I ran the model on 168 clips from 16 films made between 1924 and 1940 with the sound hidden, then used the sound to get the real words.</p>
+        </section>
+
+        <p class="pull">The true sentence came first out of 50 in 88% of speech clips, and in 92% at 18 frames a second. <span class="mono">Guessing would give 2%</span></p>
+
+        <section aria-labelledby="r">
+          <h2 id="r">Result</h2>
+          <ul class="points">
+            <li>Reading freely, it gets 71% of words wrong, close to the figure for small faces in modern video.</li>
+            <li>Choosing from a list works far better. Each sentence is scored on how well it fits the lips, minus half of what the model would guess from a blank picture.</li>
+            <li>Part of any preference between similar wordings comes from language. With no lips at all, the model already preferred the original over a one-word change 64% of the time.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="o">
+          <h2 id="o">Roosevelt, 1918</h2>
+          <p>The Library of Congress holds a silent close-up of Theodore Roosevelt with about 7.4 seconds of visible speech. Reading freely, the model gave no usable words: mostly &ldquo;thank you&rdquo; and &ldquo;yes&rdquo;, and &ldquo;thank you&rdquo; again with the film run backwards. The film is soft and the moustache does not help.</p>
+          <p>The rule for accepting a printed text as a match was fixed before any text was scored against him.</p>
+        </section>
+
+        <section aria-labelledby="l">
+          <h2 id="l">Limits</h2>
+          <ul class="points">
+            <li>The reference words come from speech recognition and were not checked by ear. Two films, Edison and Gandhi, are left out of the headline figures because two recognisers disagreed on too many of their words.</li>
+            <li>A match means he said something close to this, not these exact words. When the true sentence was missing from the list, a version with three wrong words was still accepted 47% of the time.</li>
+            <li>I have not checked whether any of these films are in FLARE's training data.</li>
+            <li>Fine-tuning on panel video is written but has not been run.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <nav class="next" aria-label="Next project">
+      <div class="wrap">
+        <a href="/research/player-information/"><span class="mono muted">Next in research</span><strong>Player information in football prediction</strong></a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap grid">
+      <div class="contact">
+        <p>For internships or research supervision, email me.</p>
+        <a class="contact__mail sweep" href="mailto:tasos.vlahbeis@gmail.com">tasos.vlahbeis@gmail.com</a>
+      </div>
+      <ul class="footer__links">
+        <li><a class="link-draw" href="https://github.com/Anastasios-Vlachmpeis">GitHub</a></li>
+        <li><a class="link-draw" href="https://www.linkedin.com/in/anastasios-vlachmpeis/">LinkedIn</a></li>
+      </ul>
+      <p class="colophon">Set in Switzer and JetBrains Mono. No analytics, no cookies.</p>
+      <div class="footer__base mono">
+        <span>&copy; 2026 Anastasios Vlachmpeis, Maastricht</span>
+        <span>Updated 31 Dec 2026</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

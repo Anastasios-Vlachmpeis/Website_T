@@ -290,6 +290,7 @@ a.row:hover, a.row:focus-visible, .next a:hover, .next a:focus-visible { backgro
   .dp-dot { width: 7px; height: 7px; box-shadow: 0 0 0 1.5px var(--ground); }
   .dp-ci { height: 2px; }
   .dp-axis { display: block !important; }
+  .dp-axis .dp-track { display: block; }
   .dp-axis > span:not(.dp-track) { display: none; }
 }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 14px; font-size: var(--t-s); color: var(--muted); }
@@ -306,7 +307,9 @@ details.table th { color: var(--muted); }
 .case-body { padding-bottom: clamp(64px, 8vw, 128px); }
 .case-body .grid { row-gap: clamp(36px, 4vw, 56px); }
 /* Sections: the heading holds the left column while its text scrolls past. */
-.case-body section { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 1em; align-items: start; border-top: 1px solid var(--line); padding-top: 20px; }
+.case-body section { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; border-top: 1px solid var(--line); padding-top: 20px; }
+/* Margins, not row-gap: the heading spans 20 rows and a gap would be paid for the empty ones too. */
+.case-body section > h2 ~ * + * { margin-top: 1em; }
 .case-body section > * { grid-column: 4 / span 7; }
 .case-body section > h2 { grid-column: 1 / span 3; grid-row: 1 / span 20; position: sticky; top: 24px; }
 .case-body h2 { font-size: var(--t-m); font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
@@ -403,6 +406,7 @@ details.table th { color: var(--muted); }
   .case-head .summary { grid-column: 1 / -1; }
   .meta { grid-template-columns: 1fr 1fr; }
   .case-body section > *, .case-body section > h2 { grid-column: 1 / -1; grid-row: auto; position: static; }
+  .case-body section > h2 { margin-bottom: 1em; }
   .stats { grid-template-columns: 1fr 1fr; row-gap: 20px; }
   .stats__note { margin-top: -16px; }
   .charts-2 { grid-template-columns: 1fr; }
