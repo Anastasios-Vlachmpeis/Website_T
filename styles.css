@@ -41,7 +41,8 @@
 @media (max-width: 720px) { :root { --gutter: 16px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 body {
   margin: 0;
   background: var(--ground);
@@ -325,7 +326,10 @@ details.table th { color: var(--muted); }
 .pull .mono { font-size: 0.5em; letter-spacing: 0; vertical-align: 0.25em; color: var(--muted); }
 
 .next { border-top: 1px solid var(--ink); }
-.next a { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; padding: clamp(32px, 5vw, 72px) 16px; text-decoration: none; }
+/* The link spans the page so its hover tint is as wide as the line; the padding keeps the text on the page margins. */
+.next .wrap { width: 100%; }
+.next a { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; padding: clamp(32px, 5vw, 72px) max(var(--margin), (100% - var(--max)) / 2); text-decoration: none; }
+.next a:focus-visible { outline-offset: -4px; }
 .next .mono { grid-column: 1 / span 2; }
 .next strong { grid-column: 3 / span 10; font-size: var(--t-l); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
 
@@ -387,7 +391,6 @@ details.table th { color: var(--muted); }
   .eps input[type='range'] { flex: 1; width: auto; }
   .work__head { flex-direction: column; align-items: start; }
   .row { grid-template-columns: 1fr; row-gap: 6px; padding: 22px 12px; }
-  .next a { padding-inline: 12px; }
   .row > * { grid-column: 1 / -1 !important; text-align: left; margin: 0; }
   .row__year { order: -1; }
   .record__list li { grid-template-columns: 1fr; }

@@ -8,7 +8,9 @@
 
   const gsapReady = () => new Promise((done) => {
     if (window.gsap || document.readyState === 'complete') return done();
+    // load covers the case where DOMContentLoaded has already passed and GSAP failed.
     document.addEventListener('DOMContentLoaded', () => done(), { once: true });
+    addEventListener('load', () => done(), { once: true });
   });
 
   addEventListener('pagereveal', async (e) => {
