@@ -28,7 +28,6 @@
   --max: 1440px;
 
   --ease: cubic-bezier(0.2, 0.7, 0, 1);
-  --ease-page: cubic-bezier(0.6, 0, 0.3, 1);
   --d-s: 180ms;
   --d-m: 420ms;
 
@@ -342,23 +341,17 @@ details.table th { color: var(--muted); }
 .btn { display: inline-flex; align-items: center; justify-self: start; gap: 10px; border: 1px solid var(--ink); padding: 14px 18px; font-weight: 500; font-size: var(--t-s); text-decoration: none; }
 
 /* ── Page transition ──────────────────────────────────
-   A black band crosses the page along the diagonal, lower-left to upper-right.
-   The old page is cut away to the black behind it, then the new page follows.
-   Each polygon is a half-plane with a 45 degree edge (in page percentages) that slides across. */
+   The old page breaks into square cells that vanish and uncover the new one. See assets/js/crumble.js. */
 
 /* The opt-in is also inlined in every page head: read from here alone it can arrive too late and the browser skips the transition. */
 @view-transition { navigation: auto; }
-::view-transition { background: var(--curtain); }
-::view-transition-old(root) { animation: vt-out 480ms var(--ease-page) both; }
-::view-transition-new(root) { animation: vt-in 520ms var(--ease-page) 220ms both; }
-@keyframes vt-out {
-  from { clip-path: polygon(-200% -100%, 200% 300%, 500% 0%, 100% -400%); }
-  to { clip-path: polygon(-100% -200%, 300% 200%, 600% -100%, 200% -500%); }
-}
-@keyframes vt-in {
-  from { clip-path: polygon(-200% -100%, 200% 300%, -100% 600%, -500% 200%); }
-  to { clip-path: polygon(-100% -200%, 300% 200%, 0% 500%, -400% 100%); }
-}
+::view-transition { pointer-events: none; }
+/* The new page is let through at --lit over ink, so it reads as grey behind the crumble and clears to white. */
+.crumbling::view-transition { background: var(--ink); }
+/* The old page stays on top, cut to the cells still standing. crumble.js ends the transition; the 4s hold is only a ceiling. */
+.crumbling::view-transition-old(root) { z-index: 1; animation: vt-hold 4s linear both; mix-blend-mode: normal; clip-path: var(--crumble, none); }
+.crumbling::view-transition-new(root) { animation: none; opacity: var(--lit, 0.84); mix-blend-mode: normal; }
+@keyframes vt-hold { from, to { opacity: 1; } }
 
 /* ── Responsive ───────────────────────────────────── */
 
